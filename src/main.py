@@ -2,18 +2,24 @@ import asyncio
 
 from src.core.logging import setup_logger
 from src.core.http import httpx
-from src.llm import chat
+from src.llm.chat import chat as common
+from src.llm.json_mode import chat as structured
 
 
-async def main():
+async def main(function_name):
     setup_logger()
     httpx.init()
 
-    user_msg = 'Who are you?'
-    content = await chat.complete(user_msg)
+    func_map = {
+        'complete': common,
+        'structured': structured
+    }
+    fn = func_map[function_name]
+    content = await fn.run()
     print(f'content={content}')
     return content
 
 
 if __name__ == '__main__':
-    asyncio.run(main())
+    func_name = 'structured'
+    asyncio.run(main(func_name))

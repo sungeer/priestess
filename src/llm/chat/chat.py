@@ -12,3 +12,9 @@ async def complete(user_msg):
     ai_message = {'role': 'assistant', 'content': content}
     messages.append(ai_message)
     return content
+
+
+async def run():
+    user_msg = 'Who are you?'
+    content = await complete(user_msg)
+    return content

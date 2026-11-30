@@ -26,7 +26,6 @@ async def completion(messages: list) -> str:
     start = time.perf_counter()
     try:
         response = await client.post(url, headers=headers, json=payload)
-        response.raise_for_status()
         data = response.json()
     except (HTTPError, ValueError):
         logger.exception(
@@ -97,18 +96,4 @@ async def completion(messages: list) -> str:
             finish_reason
         )
         raise LLMError('content is empty')
-    return content
-
-
-system_prompt = 'You are a helpful assistant.'
-
-
-async def complete(user_msg):
-    messages = [
-        {'role': 'system', 'content': system_prompt},
-        {'role': 'user', 'content': user_msg}
-    ]
-    content = await completion(messages)
-    ai_message = {'role': 'assistant', 'content': content}
-    messages.append(ai_message)
     return content

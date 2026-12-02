@@ -1,22 +1,11 @@
-tool_schema = {
+args_schema = {
     'type': 'object',
     'properties': {
         'location': {
             'type': 'string',
-            'description': 'The city and state, e.g. San Francisco, CA'
+            'minLength': 1
         }
     },
-    'required': ['location']
+    'required': ['location'],
+    'additionalProperties': False
 }
-
-
-tools = [
-    {
-        'type': 'function',
-        'function': {
-            'name': 'get_weather',
-            'description': 'Get weather of a location, the user should supply a location first.',
-            'parameters': tool_schema
-        }
-    }
-]

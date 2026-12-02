@@ -3,7 +3,7 @@ from loguru import logger
 from src import settings
 from src.core.http import httpx, HTTPError
 from src.core.errors import LLMError
-from src.llm.tool_calls import schema
+from src.llm.tool_calls import params
 
 
 async def completion(messages: list) -> dict:
@@ -19,7 +19,7 @@ async def completion(messages: list) -> dict:
         'messages': messages,
         'stream': False,
         'thinking': {'type': 'disabled'},
-        'tools': schema.tools,
+        'tools': params.tools,
         'tool_choice': 'auto'  # 模型可以选择生成消息或调用工具
     }
 

@@ -1,9 +1,3 @@
-from loguru import logger
-from jsonschema import validate, ValidationError
-
-from src.core.errors import LLMError
-
-
 structured_schema = {
     'type': 'object',
     'properties': {
@@ -27,14 +21,3 @@ structured_schema = {
     },
     'required': ['customer_name', 'phone', 'items', 'total_amount', 'is_urgent'],
 }
-
-
-def validate_struct(raw, schema):
-    try:
-        validate(raw, schema)
-    except ValidationError as e:
-        logger.error(
-            'struct validation failed, path={}, message={}, raw={}',
-            list(e.absolute_path), e.message, raw
-        )
-        raise LLMError('struct validation failed')

@@ -4,7 +4,7 @@ from src import settings
 from src.core.http import httpx, HTTPError
 from src.core.errors import LLMError
 from src.llm.json_mode import schema
-from src.utils import serial
+from src.utils import serial, validate
 
 
 async def structured(messages: list):
@@ -104,5 +104,5 @@ async def structured(messages: list):
         raise LLMError('json decode error')
 
     structured_schema = schema.structured_schema
-    schema.validate_struct(parsed, structured_schema)
+    validate.json_schema(parsed, structured_schema)
     return parsed

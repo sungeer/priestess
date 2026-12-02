@@ -1,11 +1,10 @@
 from loguru import logger
 
 from src.core.errors import LLMError
-from src.llm.json_mode.schema import validate_struct
 from src.llm.tool_calls import schema, funcs
 from src.llm.tool_calls.client import completion
 from src.llm.tool_calls.prompts import system_prompt
-from src.utils import serial
+from src.utils import serial, validate
 
 
 func_map = {
@@ -58,7 +57,7 @@ def call_tool(tool_call: dict):
         logger.exception('tool_call arguments json decode error, arguments={}', arguments)
         raise LLMError('tool_call arguments json decode error')
 
-    validate_struct(args, schema.tool_schema)
+    validate.json_schema(args, schema.args_schema)
 
     result = fn(**args)
     return {

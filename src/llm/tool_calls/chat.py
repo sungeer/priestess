@@ -38,12 +38,12 @@ def call_tool(tool_call: dict):
         raise LLMError('tool_call function type is incorrect')
 
     name = function.get('name')
-    fn = func_map.get(name)  # 函数名
+    fn = func_map.get(name)
     if fn is None:
         logger.error('tool_call function is unknown, name={}, tool_call={}', name, tool_call)
         raise LLMError('tool_call function is unknown')
 
-    arguments = function.get('arguments')  # 入参
+    arguments = function.get('arguments')
     if not isinstance(arguments, str):
         logger.error(
             'tool_call arguments is not a str, type={}, tool_call={}',

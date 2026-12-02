@@ -13,6 +13,7 @@ func_map = {
 }
 
 
+# 执行工具
 def call_tool(tool_call: dict):
     if not isinstance(tool_call, dict):
         logger.error(

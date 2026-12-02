@@ -26,7 +26,6 @@ async def completion(messages: list) -> dict:
     client = httpx.get_client()
     try:
         response = await client.post(url, headers=headers, json=payload)
-        response.raise_for_status()
         data = response.json()
     except (HTTPError, ValueError):
         logger.exception(

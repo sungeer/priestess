@@ -1,5 +1,5 @@
 def get_weather(location: str) -> str:
-    """返回指定城市的天气，示例实现
+    """返回指定城市的天气
     """
     weather = {
         'Hangzhou': '24℃',

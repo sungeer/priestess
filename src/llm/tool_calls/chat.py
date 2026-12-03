@@ -12,7 +12,7 @@ func_map = {
 }
 
 
-# 执行工具
+# using tool
 def call_tool(tool_call: dict):
     if not isinstance(tool_call, dict):
         logger.error(
@@ -73,7 +73,7 @@ async def complete(user_msg, max_rounds=5):
         {'role': 'user', 'content': user_msg}
     ]
     for _ in range(max_rounds):
-        message = await completion(messages)
+        message = await completion(messages)  # touching LLM
         messages.append(message)
 
         tool_calls = message.get('tool_calls')
@@ -94,7 +94,7 @@ async def complete(user_msg, max_rounds=5):
             raise LLMError('tool_calls type is incorrect')
 
         for tool_call in tool_calls:
-            messages.append(call_tool(tool_call))  # 执行工具
+            messages.append(call_tool(tool_call))  # using tool
 
     logger.error('tool call rounds exceeded, max_rounds={}', max_rounds)
     raise LLMError('tool call rounds exceeded')

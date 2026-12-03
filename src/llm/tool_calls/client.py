@@ -6,6 +6,7 @@ from src.core.errors import LLMError
 from src.llm.tool_calls import params
 
 
+# touching LLM
 async def completion(messages: list) -> dict:
     url = 'https://api.deepseek.com/chat/completions'
 
@@ -20,7 +21,7 @@ async def completion(messages: list) -> dict:
         'stream': False,
         'thinking': {'type': 'disabled'},
         'tools': params.tools,
-        'tool_choice': 'auto'  # 模型可以选择生成消息或调用工具
+        'tool_choice': 'auto'  # auto use tools
     }
 
     client = httpx.get_client()

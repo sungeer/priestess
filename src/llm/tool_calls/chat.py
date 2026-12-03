@@ -1,14 +1,14 @@
 from loguru import logger
 
 from src.core.errors import LLMError
-from src.llm.tool_calls import schema, funcs
+from src.llm.tool_calls import schema, tools
 from src.llm.tool_calls.client import completion
 from src.llm.tool_calls.prompts import system_prompt
 from src.utils import serial, validate
 
 
 func_map = {
-    'get_weather': funcs.get_weather
+    'get_weather': tools.get_weather
 }
 
 
@@ -93,8 +93,9 @@ async def complete(user_msg, max_rounds=5):
             )
             raise LLMError('tool_calls type is incorrect')
 
+        # using tool
         for tool_call in tool_calls:
-            messages.append(call_tool(tool_call))  # using tool
+            messages.append(call_tool(tool_call))
 
     logger.error('tool call rounds exceeded, max_rounds={}', max_rounds)
     raise LLMError('tool call rounds exceeded')

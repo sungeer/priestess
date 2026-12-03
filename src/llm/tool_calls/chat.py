@@ -73,7 +73,8 @@ async def complete(user_msg, max_rounds=5):
         {'role': 'user', 'content': user_msg}
     ]
     for _ in range(max_rounds):
-        message = await completion(messages)  # touching LLM
+        # touching LLM
+        message = await completion(messages)
         messages.append(message)
 
         tool_calls = message.get('tool_calls')
